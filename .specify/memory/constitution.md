@@ -1,55 +1,76 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.0.0 (initial constitution for Phase II)
+- Modified principles: All principles added as new content
+- Added sections: Core Principles, Additional Constraints, Development Workflow, Governance
+- Removed sections: None (new file)
+- Templates requiring updates: N/A (new constitution)
+- Follow-up TODOs: None
+-->
+
+# Phase II – Todo Full-Stack Web Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Strict Spec-Driven Development
+All development must follow the Spec-Kit Plus workflow: Specification → Planning → Task Breakdown → Implementation. No code shall be written without corresponding specifications. This ensures alignment between business requirements and technical implementation.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Agentic Dev Stack Workflow
+Development must strictly follow the Claude Code and Spec-Kit Plus agentic workflow. All code generation must be performed by Claude Code agents following the Agentic Dev Stack: Specification → Planning → Task Breakdown → Implementation. Manual coding is prohibited.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Security-First Design (NON-NEGOTIABLE)
+All features must be designed with security as the primary concern. Authentication and authorization must be implemented at every layer. No feature shall be considered complete without proper security controls. All API endpoints must require JWT authentication.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Clean Architecture and Separation of Concerns
+The application must maintain clear separation between frontend, backend, and database layers. Business logic must be isolated from infrastructure concerns. Dependencies must flow inward toward business rules, never outward.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Multi-User Data Isolation
+Every data operation must enforce user ownership. No user shall be able to access another user's data. Database queries must always be scoped by user_id. Backend must verify JWT tokens and enforce task ownership on every operation.
 
-### [PRINCIPLE_6_NAME]
+### VI. Production-Ready Code Quality
+All code must meet production standards from the first commit. This includes proper error handling, logging, monitoring readiness, performance considerations, and maintainable architecture. No "temporary" or "quick" solutions allowed.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+### Technology Stack Requirements
+- Frontend: Next.js 16+ with App Router
+- Backend: FastAPI framework
+- Authentication: Better Auth for frontend, JWT for backend verification
+- Database: Neon Serverless PostgreSQL with SQLModel ORM
+- No direct database access from frontend
+- No file-based or in-memory persistence
+- No hardcoded secrets
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Architecture Standards
+- Monorepo structure with separate frontend and backend directories
+- RESTful API design with consistent request/response schemas
+- JWT-based authentication with shared secret verification
+- Responsive user interface design
+- Proper indexing for user-based queries
+- All API requests must include Authorization: Bearer <token>
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Implementation Process
+- All code must be generated via Claude Code agents
+- No manual coding or edits permitted
+- Follow the Agentic Dev Stack workflow strictly
+- Specifications must be complete before implementation begins
+- Each feature must have corresponding tests before completion
+- Code review required for all changes
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Quality Gates
+- All endpoints must be protected (401 Unauthorized without token)
+- User-scoped database queries mandatory
+- Frontend must attach JWT tokens to all requests
+- Clear separation between UI and API logic required
+- Authentication flows must be implemented for signup and signin
+- All changes must pass through Spec-Kit managed specifications
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development activities for the Todo Full-Stack Web Application Phase II. All team members must adhere to these principles and practices. Amendments to this constitution require explicit approval and documentation of the changes and their impact on existing work.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+All pull requests and code reviews must verify compliance with these principles. Any deviation must be justified and approved through the proper channels. The constitution supersedes all other development practices and guidelines.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-06 | **Last Amended**: 2026-01-06
